@@ -39,21 +39,15 @@ builder.Services.AddSwaggerGen(options =>
 // -----------------------------------------------------------------------
 
 var app = builder.Build();
-
-if (app.Environment.IsDevelopment())
-{
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Unit Converter API v1");
         c.RoutePrefix = string.Empty; // Serve UI at root /
     });
-}
 
-app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
-
 app.Run();
 
 // Expose Program for integration-test projects
