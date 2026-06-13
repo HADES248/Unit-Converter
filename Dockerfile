@@ -1,5 +1,5 @@
 # Stage 1 — build the app
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy project files and restore dependencies
@@ -12,7 +12,7 @@ RUN dotnet publish UnitConverter.Api/UnitConverter.Api.csproj \
     -c Release -o /app/publish
 
 # Stage 2 — run the app (smaller final image, no SDK)
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 
